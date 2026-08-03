@@ -22,6 +22,31 @@ const TBMap = (function () {
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
+  // Quần đảo Hoàng Sa & Trường Sa của Việt Nam — luôn hiển thị trên bản đồ
+  const ARCHIPELAGO_LABELS = [
+    { name: "QĐ. Hoàng Sa\n(Việt Nam)", lng: 112.05, lat: 16.9 },
+    { name: "QĐ. Trường Sa\n(Việt Nam)", lng: 114.35, lat: 9.55 },
+  ];
+
+  // Một số đảo/đá tiêu biểu để cụm quần đảo hiện rõ ở mức zoom toàn quốc
+  const ARCHIPELAGO_ISLETS = [
+    // Hoàng Sa
+    { lng: 112.335, lat: 16.835 }, // Phú Lâm
+    { lng: 111.607, lat: 16.535 }, // Hoàng Sa
+    { lng: 112.730, lat: 16.670 }, // Linh Côn
+    { lng: 111.510, lat: 16.450 }, // Quang Ảnh
+    { lng: 112.540, lat: 16.030 }, // Bông Bay
+    { lng: 111.200, lat: 15.780 }, // Tri Tôn
+    // Trường Sa
+    { lng: 114.330, lat: 11.430 }, // Song Tử Tây
+    { lng: 114.365, lat: 10.380 }, // Ba Bình
+    { lng: 114.480, lat: 10.370 }, // Sơn Ca
+    { lng: 114.330, lat: 9.880 },  // Sinh Tồn
+    { lng: 112.850, lat: 8.850 },  // Đá Tây
+    { lng: 111.920, lat: 8.645 },  // Trường Sa Lớn
+    { lng: 112.920, lat: 7.880 },  // An Bang
+  ];
+
   let map = null;
   let isReady = false;
   let pendingStepId = null;
@@ -82,7 +107,85 @@ const TBMap = (function () {
     };
   }
 
+  /**
+   * Ghi đè nhãn của nền bản đồ: ưu tiên tên tiếng Việt → tên Latin.
+   * Loại bỏ phần chữ Hán mà style mặc định nối kèm (vd. "NANNING\n南宁市").
+   */
+  function useLatinLabels(mapInstance) {
+    const layers = mapInstance.getStyle().layers || [];
+    layers.forEach((layer) => {
+      if (layer.type !== "symbol") return;
+      const textField = mapInstance.getLayoutProperty(layer.id, "text-field");
+      if (!textField) return;
+      // Chỉ đổi các layer nhãn địa danh (tham chiếu tới "name"),
+      // giữ nguyên nhãn số nhà / mã đường
+      if (!JSON.stringify(textField).includes("name")) return;
+      mapInstance.setLayoutProperty(layer.id, "text-field", [
+        "coalesce",
+        ["get", "name:vi"],
+        ["get", "name:latin"],
+        ["get", "name_int"],
+      ]);
+    });
+  }
+
+  function addArchipelagoLayers() {
+    map.addSource("archipelago-islets", {
+      type: "geojson",
+      data: {
+        type: "FeatureCollection",
+        features: ARCHIPELAGO_ISLETS.map((islet) => ({
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [islet.lng, islet.lat] },
+          properties: {},
+        })),
+      },
+    });
+    map.addSource("archipelago-labels", {
+      type: "geojson",
+      data: {
+        type: "FeatureCollection",
+        features: ARCHIPELAGO_LABELS.map((label) => ({
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [label.lng, label.lat] },
+          properties: { name: label.name },
+        })),
+      },
+    });
+
+    map.addLayer({
+      id: "archipelago-islet-dots",
+      type: "circle",
+      source: "archipelago-islets",
+      paint: {
+        "circle-color": "#8fb8a5",
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 1.6, 8, 3.5],
+        "circle-opacity": 0.9,
+      },
+    });
+
+    map.addLayer({
+      id: "archipelago-name",
+      type: "symbol",
+      source: "archipelago-labels",
+      layout: {
+        "text-field": ["get", "name"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 4, 11, 8, 15],
+        "text-anchor": "center",
+        "text-line-height": 1.3,
+        "text-allow-overlap": true,
+      },
+      paint: {
+        "text-color": "#cdd5da",
+        "text-halo-color": "#0f1418",
+        "text-halo-width": 1.4,
+      },
+    });
+  }
+
   function addLayers() {
+    addArchipelagoLayers();
     map.addSource("hubs", { type: "geojson", data: toHubGeoJSON(TB_DATA.hubs) });
     map.addSource("hub-bars", {
       type: "geojson",
@@ -233,12 +336,25 @@ const TBMap = (function () {
     const step = TB_DATA.steps.find((item) => item.id === stepId);
     if (!step) return;
 
-    const camera = {
+    let camera = {
       center: step.center,
       zoom: step.zoom,
       pitch: step.pitch,
       bearing: step.bearing,
     };
+
+    // Màn hình hẹp: lùi zoom + dịch tâm về phía Đông để khung hình
+    // luôn trọn vẹn cả QĐ. Hoàng Sa và QĐ. Trường Sa
+    const isNarrow = map.getContainer().clientWidth < 720;
+    const isNationalView =
+      stepId === "national" || stepId === "national-end" || stepId === "travel";
+    if (isNarrow && isNationalView) {
+      camera = {
+        ...camera,
+        zoom: camera.zoom - 0.9,
+        center: [109.4, camera.center[1] - 0.6],
+      };
+    }
 
     if (REDUCED_MOTION) {
       map.jumpTo(camera);
@@ -292,6 +408,7 @@ const TBMap = (function () {
     });
 
     map.on("load", () => {
+      useLatinLabels(map);
       addLayers();
       isReady = true;
       if (pendingStepId) {

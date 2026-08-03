@@ -70,7 +70,7 @@ const TB_DATA = {
     { id: "hcm",      center: [106.694, 10.777], zoom: 12.15, pitch: 48, bearing: -14 },
     { id: "hanoi",    center: [105.862, 21.021], zoom: 11.35, pitch: 48, bearing: 12 },
     { id: "travel",   center: [107.6, 13.6], zoom: 5.55, pitch: 30, bearing: 0 },
-    { id: "national-end", center: [106.6, 15.4], zoom: 5.5, pitch: 55, bearing: -22 },
+    { id: "national-end", center: [107.6, 14.2], zoom: 5.35, pitch: 55, bearing: -14 },
   ],
 
   // Ma trận heatmap: số sự kiện theo tỉnh thành × thể loại (mẫu khảo sát 8/2026)
