@@ -44,13 +44,15 @@ const TBCompare = (function () {
   }
 
   function buildMap(containerId, side) {
+    // Khung hẹp: lùi zoom để mọi địa điểm nằm trọn trong khung
+    const isNarrow = window.innerWidth <= 720;
     const map = new maplibregl.Map({
       container: containerId,
       style: "https://tiles.openfreemap.org/styles/dark",
       center: side.center,
-      zoom: side.zoom,
+      zoom: isNarrow ? side.zoom - 1.5 : side.zoom,
       interactive: false,
-      attributionControl: { compact: true },
+      attributionControl: false,
     });
 
     map.on("load", () => {
@@ -75,10 +77,12 @@ const TBCompare = (function () {
         layout: {
           "text-field": ["get", "name"],
           "text-font": ["Noto Sans Regular"],
-          "text-size": 11,
+          "text-size": isNarrow ? 9.5 : 11,
           "text-offset": [0, 1.1],
           "text-anchor": "top",
           "text-optional": true,
+          "text-max-width": 8,
+          "text-padding": 4,
         },
         paint: {
           "text-color": "#cdd5da",
