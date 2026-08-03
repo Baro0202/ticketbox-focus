@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Độ phủ Ticketbox — Nền tảng bán vé trải khắp Việt Nam</title>
+  <meta name="description" content="Scrollytelling: mạng lưới sự kiện của Ticketbox phủ khắp Việt Nam — từ sân khấu kịch TP.HCM, liveshow Hà Nội tới các điểm đến du lịch." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%232dc275'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23101418'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Be Vietnam Pro (display/body) + Lora (serif nhấn) + IBM Plex Mono (số liệu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@1,500&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- MapLibre GL (bản đồ vector WebGL, tiles miễn phí OpenFreeMap) -->
+  <link href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div id="poster-wall" class="poster-wall" aria-hidden="true"></div>
+    <p class="kicker">Ticketbox · Dữ liệu &amp; Đồ họa</p>
+    <h1>Tấm vé Ticketbox <em>phủ khắp</em> Việt Nam thế nào?</h1>
+    <p class="lead">
+      3.003 sự kiện mở bán trong hai năm qua, trải trên 18 tỉnh thành — từ sân
+      khấu kịch giữa Sài Gòn tới đêm nhạc trên đồi Đà Lạt. Toàn bộ trang này
+      chạy trên dữ liệu thật, thu thập từ API công khai ngày 03/08/2026.
+    </p>
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="cue-line"></span>
+      <span>Cuộn xuống</span>
+    </div>
+  </header>
+
+  <section class="stat-band" aria-label="Số liệu tổng quan">
+    <div class="stat">
+      <span class="stat-value" data-real="total" data-count="3003">0</span>
+      <span class="stat-label">sự kiện mở bán trong 2 năm qua</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" data-real="provinces" data-count="18">0</span>
+      <span class="stat-label">tỉnh, thành có sự kiện</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" data-real="free" data-count="154">0</span>
+      <span class="stat-label">sự kiện miễn phí vé vào cửa</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" data-real="median" data-count="400" data-suffix="k₫">0</span>
+      <span class="stat-label">giá vé khởi điểm trung vị</span>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="intro-heading">
+    <h2 id="intro-heading">Không chỉ là những đêm concert</h2>
+    <p>
+      Nhắc đến nền tảng bán vé, người ta thường nghĩ ngay tới những đại nhạc hội
+      chục nghìn khán giả. Nhưng bóc <strong>3.003 sự kiện mở bán trong hai năm
+      qua</strong> từ dữ liệu công khai của Ticketbox, bức tranh rộng hơn nhiều:
+      <strong>1.120 suất sân khấu &amp; nghệ thuật</strong>, 975 đêm nhạc sống,
+      giải MMA Lion Championship, pickleball PPA Asia — và cả những workshop làm
+      nến 99 nghìn đồng giữa quận 1.
+    </p>
+    <p>
+      Hãy cuộn tiếp — bản đồ sẽ đưa bạn đi từ toàn cảnh cả nước, xuống từng con
+      phố có ánh đèn sân khấu.
+    </p>
+  </section>
+
+  <section class="scrolly" aria-label="Bản đồ tương tác độ phủ sự kiện">
+    <div class="scrolly-graphic">
+      <div id="coverage-map" role="img" aria-label="Bản đồ Việt Nam thể hiện các điểm tổ chức sự kiện bán vé qua Ticketbox"></div>
+      <div class="map-vignette" aria-hidden="true"></div>
+      <aside class="map-legend" aria-hidden="true">
+        <div class="legend-row"><span class="legend-dot stage"></span>Sân khấu &amp; kịch</div>
+        <div class="legend-row"><span class="legend-dot music"></span>Nhạc sống</div>
+        <div class="legend-row"><span class="legend-dot workshop"></span>Workshop</div>
+        <div class="legend-row"><span class="legend-dot sport"></span>Thể thao</div>
+        <div class="legend-row"><span class="legend-dot attraction"></span>Tham quan &amp; trải nghiệm</div>
+      </aside>
+    </div>
+
+    <div class="scrolly-steps">
+      <article class="step">
+        <div class="step-card">
+          <p class="step-index">01 · Toàn quốc</p>
+          <h3>18 tỉnh thành sáng đèn trên dải đất hình chữ S</h3>
+          <p>
+            Mỗi quầng sáng là một cụm sự kiện đang mở bán —
+            <span class="highlight">TP.HCM dẫn đầu với 1.938 sự kiện</span>, Hà Nội
+            431, Đà Lạt 290. Nhưng ánh đèn không dừng ở đó: Đà Nẵng, Hải Phòng,
+            Hạ Long, Cần Thơ, Sa Pa, Huế, Quy Nhơn… đều có mặt.
+          </p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-card">
+          <p class="step-index">02 · TP. Hồ Chí Minh</p>
+          <h3>Thủ phủ của sân khấu kịch</h3>
+          <p>
+            Zoom vào Sài Gòn: <span class="highlight">IDECAF, 5B, Hồng Vân,
+            Thế Giới Trẻ</span> sáng đèn gần như mỗi tối cuối tuần. Xen giữa là
+            mạng lưới workshop dày đặc ở quận 1, quận 3 — và bóng rổ VBA
+            ở nhà thi đấu CIS quận 7.
+          </p>
+          <p>Bấm vào từng điểm để xem sự kiện tiêu biểu.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-card">
+          <p class="step-index">03 · Hà Nội</p>
+          <h3>Từ tour đêm di sản tới ballet quốc tế</h3>
+          <p>
+            Ở Hà Nội, tấm vé dẫn vào <span class="highlight">Văn Miếu lúc nửa
+            đêm</span>, vào Nhà hát Lớn xem Eifman Ballet St. Petersburg, ra
+            Ocean City chơi công viên nước — và vào những liveshow indie
+            cháy vé của Phùng Khánh Linh.
+          </p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-card">
+          <p class="step-index">04 · Điểm đến du lịch</p>
+          <h3>Tấm vé đi theo cả kỳ nghỉ</h3>
+          <p>
+            Đây là phần ít ai để ý: sự kiện bán vé mọc ở chính những nơi người
+            Việt đi chơi — <span class="highlight">đài thiên văn Nha Trang, safari
+            Phú Quốc, thực cảnh Hoa Lư, đêm nhạc Hồ Tràm, Mây Lang Thang Đà
+            Lạt</span>. Độ phủ không chỉ theo dân số, mà theo cả bản đồ du lịch.
+          </p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-card">
+          <p class="step-index">05 · Nhìn lại</p>
+          <h3>Một mạng lưới, nhiều nhịp sống</h3>
+          <p>
+            Trở lại toàn cảnh — mỗi cột xanh là một tỉnh thành, chiều cao theo
+            số sự kiện: <span class="highlight">3.003 sự kiện, 18 tỉnh thành,
+            6 nhóm thể loại</span>, giá vé từ miễn phí tới 35 triệu đồng.
+            Mạng lưới ấy vẫn đang dày lên mỗi tuần.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Chương 2: Hai bản đồ so sánh (pattern ch2-night-compare) ============ -->
+  <section class="prose" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Hai đầu tàu, hai cá tính</h2>
+    <p>
+      Đặt <strong>TP.HCM và Hà Nội</strong> cạnh nhau mới thấy rõ: cùng là đầu tàu
+      nhưng "khẩu vị" hai thành phố rất khác. Sài Gòn nghiêng về
+      <strong>sân khấu kịch và workshop</strong>; Hà Nội mạnh về
+      <strong>di sản, liveshow và trải nghiệm ngoài trời</strong>.
+      Thử lọc theo thể loại — cả hai bản đồ đổi cùng lúc.
+    </p>
+  </section>
+
+  <section class="compare-wrap" id="compare-section" aria-label="So sánh bản đồ TP.HCM và Hà Nội">
+    <div class="compare-filter" role="group" aria-label="Lọc theo thể loại">
+      <button class="btn-pill is-active" data-kind="all">Tất cả</button>
+      <button class="btn-pill" data-kind="stage">Sân khấu</button>
+      <button class="btn-pill" data-kind="workshop">Workshop</button>
+      <button class="btn-pill" data-kind="music">Nhạc sống</button>
+      <button class="btn-pill" data-kind="sport">Thể thao</button>
+      <button class="btn-pill" data-kind="attraction">Tham quan</button>
+    </div>
+    <div class="compare-grid">
+      <figure class="compare-panel">
+        <div id="compare-map-left" class="compare-map"></div>
+        <figcaption>TP. Hồ Chí Minh — thủ phủ kịch nói &amp; workshop</figcaption>
+      </figure>
+      <figure class="compare-panel">
+        <div id="compare-map-right" class="compare-map"></div>
+        <figcaption>Hà Nội — di sản, ballet &amp; liveshow</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ Chương 3: Heatmap thể loại × tỉnh thành (pattern ch3a-heatmap) ============ -->
+  <section class="prose" aria-labelledby="heatmap-heading">
+    <h2 id="heatmap-heading">Nhiệt kế sự kiện: nơi nào "nóng" thể loại gì?</h2>
+    <p>
+      Mỗi hàng là một tỉnh thành, mỗi cột là một thể loại — ô càng
+      <span style="color:#2dc275; font-weight:600">xanh sáng</span> thì càng nhiều sự
+      kiện đang mở bán. Đọc theo hàng ngang sẽ thấy "chuyên môn" của từng địa
+      phương: Phú Quốc gần như thuần tham quan, Đà Lạt là đất của nhạc sống.
+    </p>
+  </section>
+
+  <section class="heatmap-wrap" id="heatmap-section" aria-label="Heatmap số sự kiện theo tỉnh thành và thể loại">
+    <div id="category-heatmap"></div>
+    <p class="chart-note">Số sự kiện thật đang mở bán theo 10 tỉnh thành dẫn đầu × 6 thể loại (03/08/2026). Di chuột vào ô để xem chi tiết.</p>
+  </section>
+
+  <!-- ============ Chương mới: Dải ngân hà giá vé (dữ liệu thật) ============ -->
+  <section class="prose" aria-labelledby="galaxy-heading">
+    <h2 id="galaxy-heading">2.847 chấm sáng — mỗi chấm là một tấm vé</h2>
+    <p>
+      Đặt toàn bộ sự kiện có bán vé lên <strong>trục giá logarit</strong>: mỗi chấm
+      là một sự kiện thật, màu theo thể loại. Khối vé sân khấu dồn dày quanh mốc
+      300 nghìn; nhạc sống trải dài tới hàng triệu; và lác đác phía xa là những
+      tấm vé chục triệu đồng. Di chuột vào từng chấm để xem tên sự kiện —
+      bấm vào chú giải để bật/tắt thể loại.
+    </p>
+  </section>
+
+  <section class="galaxy-wrap" id="galaxy-section" aria-label="Biểu đồ phân bố giá vé toàn bộ sự kiện">
+    <div id="price-galaxy"></div>
+    <p class="chart-note">
+      2.847 sự kiện có giá vé công khai từ 1.000₫ trở lên (2024–2026); 154 sự kiện
+      miễn phí không hiển thị. Nguồn: API công khai ticketbox.vn, 03/08/2026.
+    </p>
+  </section>
+
+  <!-- ============ Chương mới: Nhịp sự kiện theo tuần ============ -->
+  <section class="prose" aria-labelledby="pulse-heading">
+    <h2 id="pulse-heading">Hai năm, 26 nhịp đập của thị trường sự kiện</h2>
+    <p>
+      Xếp toàn bộ sự kiện theo tháng khởi diễn, "nhịp thở" của thị trường hiện
+      ra rõ rệt: <strong>cao điểm dồn vào quý IV và trước Tết</strong> — mùa
+      countdown, year-end party — rồi chững lại trong tháng Tết, và bật tăng
+      trở lại từ tháng 3. Màu cam (sân khấu) giữ nhịp đều quanh năm, trong khi
+      màu vàng (nhạc sống) phình to theo mùa lễ hội.
+    </p>
+  </section>
+
+  <section class="pulse-wrap" id="pulse-section" aria-label="Số sự kiện theo tuần khởi diễn">
+    <div id="weekly-pulse"></div>
+    <p class="chart-note">
+      Số sự kiện theo tháng khởi diễn, 09/2024 – 10/2026, phân màu theo thể loại.
+      Nguồn: API công khai ticketbox.vn, thu thập 03/08/2026.
+    </p>
+  </section>
+
+  <!-- ============ Chương mới: Top vé đắt nhất ============ -->
+  <section class="prose" aria-labelledby="top-heading">
+    <h2 id="top-heading">Những tấm vé đắt nhất từng mở bán</h2>
+    <p>
+      Đỉnh của tháp giá là những trải nghiệm siêu cá nhân hóa: tour du thuyền
+      ngắm vịnh 35 triệu, gala doanh nghiệp 24 triệu, bữa tối với 13 đầu bếp
+      Michelin 11,6 triệu. Đây là 5 tấm vé đắt nhất trong toàn bộ dữ liệu hai
+      năm của hệ thống.
+    </p>
+  </section>
+
+  <section class="top-wrap" aria-label="Năm sự kiện có giá vé cao nhất">
+    <div id="top-expensive" class="top-list"></div>
+  </section>
+
+  <!-- ============ Chương 4: Lưới 12 mini-map (pattern ch3b-grid) ============ -->
+  <section class="prose" aria-labelledby="grid-heading">
+    <h2 id="grid-heading">Mười hai tỉnh thành, mười hai bản đồ</h2>
+    <p>
+      Nhìn gần từng địa phương một: kích thước quầng sáng tỷ lệ với số sự kiện
+      đang mở bán (thang căn bậc hai). Mười hai bản đồ dưới đây chỉ được khởi tạo
+      khi bạn cuộn tới — đúng kỹ thuật tiết kiệm tài nguyên của các bài interactive lớn.
+    </p>
+  </section>
+
+  <section class="minimap-wrap" id="minimap-section" aria-label="Lưới bản đồ từng tỉnh thành">
+    <div class="minimap-grid" id="minimap-grid">
+      <!-- data-hub = chỉ số trong TB_DATA.hubs (đã sắp theo số sự kiện giảm dần) -->
+      <figure class="minimap-card"><div class="mini-map" data-hub="0"></div><figcaption><strong>TP. Hồ Chí Minh</strong><span>1.938 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="1"></div><figcaption><strong>Hà Nội</strong><span>431 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="2"></div><figcaption><strong>Đà Lạt</strong><span>290 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="3"></div><figcaption><strong>Đà Nẵng</strong><span>59 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="4"></div><figcaption><strong>Hải Phòng</strong><span>24 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="5"></div><figcaption><strong>Hạ Long</strong><span>22 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="6"></div><figcaption><strong>Hồ Tràm</strong><span>20 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="7"></div><figcaption><strong>Nha Trang</strong><span>18 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="8"></div><figcaption><strong>Nghệ An</strong><span>16 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="9"></div><figcaption><strong>Cần Thơ</strong><span>12 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="10"></div><figcaption><strong>Phú Quốc</strong><span>7 sự kiện</span></figcaption></figure>
+      <figure class="minimap-card"><div class="mini-map" data-hub="11"></div><figcaption><strong>Hội An</strong><span>5 sự kiện</span></figcaption></figure>
+    </div>
+    <p class="chart-note">Nguồn nền bản đồ: OpenFreeMap © OpenMapTiles, dữ liệu OpenStreetMap.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="chart-heading">
+    <h2 id="chart-heading">Vé bán cho ai, để làm gì?</h2>
+    <p>
+      Trên toàn bộ 3.003 sự kiện, <strong>sân khấu &amp; nghệ thuật dẫn đầu với
+      1.120 sự kiện (37%)</strong> — phản ánh nhịp diễn đều đặn hằng tuần của các
+      sân khấu kịch phía Nam. <strong>Nhạc sống bám sát với 975 sự kiện (32%)</strong>,
+      trong khi thể thao — từ VBA tới pickleball — đang là nhóm tăng trưởng đáng chú ý.
+    </p>
+  </section>
+
+  <section class="chart-section" aria-label="Cơ cấu thể loại sự kiện">
+    <div id="category-chart" class="bar-chart"></div>
+    <p class="chart-note">
+      Tỷ trọng theo số sự kiện trên tổng 3.003 sự kiện đang mở bán.
+      Nguồn: API công khai ticketbox.vn, thu thập 03/08/2026.
+    </p>
+  </section>
+
+  <section class="closing">
+    <blockquote>
+      Độ phủ của một nền tảng bán vé không đo bằng km² —
+      mà bằng <em>số buổi tối có thêm lựa chọn</em> của người mua.
+    </blockquote>
+  </section>
+
+  <footer class="page-footer">
+    <p>Demo scrollytelling — dựng theo kỹ thuật của các bài interactive VnExpress.</p>
+    <p class="method">
+      Công nghệ: MapLibre GL JS + vector tiles OpenFreeMap (miễn phí, không API key)
+      + Scrollama + ECharts. Dữ liệu: 3.003 sự kiện đang mở bán, thu thập từ API công
+      khai ticketbox.vn ngày 03/08/2026; sự kiện không xác định được địa phương (145)
+      xếp vào nhóm "Khác" và không hiển thị trên bản đồ. Tọa độ venue trong bản đồ
+      thành phố mang tính minh họa.
+    </p>
+  </footer>
+
+  <!-- Thư viện ngoài: MapLibre (bản đồ), Scrollama (cuộn), ECharts (heatmap) -->
+  <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/events-data.js"></script>
+  <script src="assets/js/real-charts.js"></script>
+  <script src="assets/js/map-scene.js"></script>
+  <script src="assets/js/compare-maps.js"></script>
+  <script src="assets/js/heatmap.js"></script>
+  <script src="assets/js/minimap-grid.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* tokens.css — design tokens cho trang Độ phủ Ticketbox */
+
+:root {
+  /* Màu — nền tối, accent xanh thương hiệu Ticketbox */
+  --color-bg: oklch(16% 0.012 250);            /* #101418 gần đúng */
+  --color-bg-raised: oklch(20% 0.014 250);
+  --color-surface: oklch(24% 0.016 250 / 0.72);
+  --color-line: oklch(100% 0 0 / 0.09);
+
+  --color-text: oklch(93% 0.008 250);
+  --color-text-dim: oklch(72% 0.012 250);
+  --color-text-faint: oklch(56% 0.012 250);
+
+  --color-brand: #2dc275;                       /* Ticketbox green */
+  --color-brand-soft: oklch(72% 0.16 158 / 0.16);
+  --color-amber: #f5b942;
+  --color-coral: #e8734a;
+  --color-teal: #4ecdc4;
+  --color-violet: #9b8cff;
+
+  /* Typography */
+  --font-display: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-base: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  --text-lead: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  --text-h2: clamp(1.75rem, 1.3rem + 2.2vw, 3rem);
+  --text-hero: clamp(2.6rem, 1.2rem + 6.5vw, 6.5rem);
+  --text-kicker: clamp(0.72rem, 0.68rem + 0.2vw, 0.8rem);
+  --text-stat: clamp(2.4rem, 1.6rem + 3.6vw, 4.5rem);
+
+  /* Nhịp không gian */
+  --space-section: clamp(5rem, 4rem + 6vw, 11rem);
+  --space-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --measure: 62ch;
+
+  /* Chuyển động */
+  --duration-fast: 180ms;
+  --duration-normal: 420ms;
+  --duration-slow: 900ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Bán kính & viền */
+  --radius-card: 14px;
+  --radius-pill: 999px;
+}
