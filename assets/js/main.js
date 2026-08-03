@@ -8,10 +8,9 @@
 /* global scrollama, TBMap, TBCompare, TBHeatmap, TBMiniGrid, TBRealCharts, TB_DATA */
 
 (function () {
-  // Dữ liệu thật: tường poster + số liệu hero + top vé — dựng ngay khi tải trang
+  // Dữ liệu thật: tường poster + số liệu hero — dựng ngay khi tải trang
   TBRealCharts.hydrateMeta();
   TBRealCharts.buildPosterWall();
-  TBRealCharts.buildTopExpensive();
 
   const STEP_IDS = ["national", "hcm", "hanoi", "travel", "national-end"];
   const LEGEND_VISIBLE_STEPS = new Set([1, 2, 3]);

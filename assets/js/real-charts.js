@@ -177,28 +177,6 @@ const TBRealCharts = (function () {
     window.addEventListener("resize", () => weeklyChart && weeklyChart.resize());
   }
 
-  // ----------------------------- Top vé đắt nhất -----------------------------
-
-  function buildTopExpensive() {
-    const root = document.getElementById("top-expensive");
-    if (!root) return;
-
-    TB_REAL.topExpensive.forEach((event, idx) => {
-      const card = document.createElement("article");
-      card.className = "top-card";
-      card.innerHTML = `
-        <span class="top-rank">${String(idx + 1).padStart(2, "0")}</span>
-        <img src="${event.poster}" alt="" loading="lazy" width="214" height="117" />
-        <div class="top-info">
-          <h3>${event.name}</h3>
-          <p>${event.province} · ${event.day.split("-").reverse().join("/")}</p>
-        </div>
-        <span class="top-price">${VND(event.price)}₫</span>
-      `;
-      root.appendChild(card);
-    });
-  }
-
   // --------------------------- Số liệu meta lên hero -------------------------
 
   function hydrateMeta() {
@@ -213,5 +191,5 @@ const TBRealCharts = (function () {
     });
   }
 
-  return { buildPosterWall, initGalaxy, initWeekly, buildTopExpensive, hydrateMeta };
+  return { buildPosterWall, initGalaxy, initWeekly, hydrateMeta };
 })();
