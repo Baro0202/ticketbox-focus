@@ -8,13 +8,9 @@
 const TBHeatmap = (function () {
   let chart = null;
 
-  // Nhãn cột rút gọn cho màn hình hẹp (theo thứ tự CAT_ORDER trong data)
-  const SHORT_COLUMNS = ["Kịch", "Nhạc", "Khác", "Thể thao", "W.shop", "T.quan"];
-
   function buildOption() {
-    const { columns: fullColumns, rows } = TB_DATA.matrix;
+    const { columns, rows } = TB_DATA.matrix;
     const isMobile = window.innerWidth <= 720;
-    const columns = isMobile ? SHORT_COLUMNS : fullColumns;
     const hubs = rows.map((row) => row.hub);
     const maxValue = Math.max(...rows.flatMap((row) => row.values));
     const cells = [];
